@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ligna AG · Offerten-Agent</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.0.9/purify.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">L</div>
+      <div class="brand-text">
+        <div class="brand-name">Ligna AG</div>
+        <div class="brand-sub">Offerten-Agent · Region Zürich</div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <span id="search-badge" class="badge" hidden>● Agent arbeitet</span>
+      <span id="saved-ind" class="saved-ind" title="Automatische Sicherung">•</span>
+      <button id="undo-btn" class="btn-ghost" title="Einen Schritt zurück" disabled>↩︎ Zurück</button>
+      <button id="new-chat" class="btn-ghost">Neue Offerte</button>
+    </div>
+  </header>
+
+  <main id="chat" class="chat">
+    <div class="welcome" id="welcome">
+      <h1>Willkommen beim Offerten-Agenten</h1>
+      <p>Ich erstelle fundierte Kostenschätzungen und Offerten für Renovationen – Schritt für Schritt, mit
+         Begründung. Die Übersicht unten füllt sich automatisch mit jeder Position. Beschreiben Sie Ihr
+         Vorhaben oder starten Sie mit einem Beispiel:</p>
+      <div class="examples">
+        <button class="chip" data-msg="Starte eine neue Offerte.">Neue Offerte starten</button>
+        <button class="chip" data-msg="Ich möchte ein Badezimmer von ca. 6 m² komplett renovieren (Wohnung, Baujahr 1985, Region Zürich).">Bad 6 m² (Wohnung, 1985)</button>
+        <button class="chip" data-msg="Wir planen den Umbau einer Gastronomie-Küche. Bitte führe mich durch die Offerte.">Gastro-Küche umbauen</button>
+        <button class="chip" data-msg="Wände und Decke in einem Büro (40 m²) streichen und neuen Bodenbelag verlegen.">Büro streichen + Boden</button>
+      </div>
+    </div>
+    <div id="messages" class="messages"></div>
+  </main>
+
+  <section id="overview" class="overview">
+    <div class="ov-head">
+      <div>
+        <div class="ov-title">📋 Offerten-Übersicht <span id="ov-doctype" class="badge"></span></div>
+        <div id="ov-meta" class="ov-meta">Noch keine Angaben</div>
+      </div>
+      <div class="ov-actions">
+        <button id="dl-pdf" class="btn-dl pdf" disabled>⬇︎ PDF (Kunde)</button>
+        <button id="dl-html" class="btn-dl html" disabled>⬇︎ HTML</button>
+        <button id="dl-xls" class="btn-dl xls" disabled>⬇︎ Excel (intern)</button>
+        <button id="ov-toggle" class="ov-collapse" title="Ein-/ausklappen">▾</button>
+      </div>
+    </div>
+    <div class="ov-body" id="ov-body">
+      <div class="ov-empty" id="ov-empty">Sobald im Chat Positionen entstehen, erscheinen sie hier – inklusive
+        Mengen, Einheitspreisen und Begründung (Zeile anklicken für „wie &amp; warum").</div>
+      <div id="ov-content" hidden></div>
+    </div>
+  </section>
+
+  <footer class="composer">
+    <div id="att-preview" class="att-preview"></div>
+    <div class="composer-inner">
+      <input id="file-input" type="file" multiple accept="image/png,image/jpeg,image/gif,image/webp,application/pdf" hidden />
+      <button id="attach" class="btn-attach" title="Dateien anhängen (Fotos, Pläne, PDF)">📎</button>
+      <textarea id="input" rows="1" placeholder="Vorhaben beschreiben oder antworten …"></textarea>
+      <button id="send" class="btn-send">↑</button>
+    </div>
+    <div class="disclaimer">Richtwerte/KV – keine verbindlichen Preise ohne Besichtigung. Quelle: Ligna-AG-Wissensbasis &amp; Live-Recherche.</div>
+  </footer>
+</div>
+
+<!-- Zugangsschutz (nur falls APP_PASSWORD gesetzt) -->
+<div id="gate" class="gate" hidden>
+  <div class="gate-card">
+    <h2>Zugang</h2>
+    <p>Bitte Zugangspasswort eingeben.</p>
+    <input id="gate-input" type="password" placeholder="Passwort" autocomplete="off" />
+    <button id="gate-btn" class="btn-primary">Weiter</button>
+    <div id="gate-error" class="gate-error" hidden>Falsches Passwort.</div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>

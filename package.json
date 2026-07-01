@@ -1,0 +1,18 @@
+{
+  "name": "ligna-ag-offerten-agent",
+  "version": "1.0.0",
+  "description": "Ligna AG Offerten-Agent – web chat application backed by the Anthropic API.",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.30.1",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2"
+  }
+}
